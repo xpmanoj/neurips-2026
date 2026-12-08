@@ -58,7 +58,7 @@ button,input,select{font:inherit;color:inherit}
 .funnel button b{font-weight:500}
 .funnel button span{display:none}
 .funnel button.done,.funnel button.on{color:var(--ink)}
-.funnel button.on b{font-weight:700}
+.funnel button.on b{font-weight:700;background:var(--mark);padding:1px 5px;margin:-1px -3px}
 .funnel .sep{opacity:.55}
 .sw{width:7px;height:7px;border-radius:50%;flex:none}
 .s0{background:var(--faint);outline:1px solid var(--absorbed);outline-offset:-1px}
@@ -66,6 +66,7 @@ button,input,select{font:inherit;color:inherit}
 .s3{background:conic-gradient(var(--field) 0 33.3%,var(--check) 0 66.6%,var(--core) 0)}
 .s4{background:var(--glow)}
 @media (min-width:1000px){.funnel{gap:10px}.funnel button span{display:inline}}
+@media (max-width:379px){.funnel{gap:4px}.funnel .sw{display:none}}
 .lines{grid-area:lines;position:relative;font-size:clamp(25px,6.7vw,31px);line-height:1.2;height:4.9em;letter-spacing:-.01em}
 .line{position:absolute;left:0;right:0;top:0;margin:0;font:inherit;font-weight:400;text-wrap:balance;
   opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease}
@@ -110,7 +111,7 @@ button,input,select{font:inherit;color:inherit}
     <div class="bar top"><span id="where">NeurIPS 2026, Sydney · @xpmanoj</span><span class="tr"><a href="#plan" id="planLink">My plan (0)</a><a href="#find">Find your paper</a></span></div>
     <div class="lines" id="lines">
       <h1 class="line on">9,045 NeurIPS Sydney papers &amp; workshops. <span class="own">One question: <mark class="hl">if this works, who keeps the value?</mark></span></h1>
-      <p class="line">674 break a real technical wall. The rest sit outside this lens.</p>
+      <p class="line">674 break a real technical wall. The rest do not.</p>
       <p class="line">For 318, the upside naturally flows into frontier labs and big tech.</p>
       <p class="line">356 sit where incumbents won't go — incentive conflicts, niche data, or new standards.</p>
       <p class="line">Only 12—0.13% of the Sydney papers—challenge how large models themselves get trained.</p>
@@ -310,7 +311,7 @@ var GROUPS={
     ids:["physics_surrogates_and_sensing","clinical_and_biological_foundation_models","materials_and_molecular_discovery","neurotechnology_decoding","hardware_and_product_design_automation"]},
   check:{label:"Verifying what AI does",small:"verifying what AI does",
     ids:["certified_guarantees_and_measurement","agent_verification_stack","data_rights_and_model_provenance","autonomous_science_verification","ai_supply_chain_security"]},
-  core:{label:"The core stack",small:"the core stack",
+  core:{label:"Running and training the models",small:"running and training the models",
     ids:["inference_economics_and_new_silicon","beyond_datacenter_training"]},
   out:{label:"Outlier"},
   abs:{label:"Likely folded into a lab or cloud product"}
@@ -815,7 +816,7 @@ var touch=false; try{ touch=window.matchMedia("(hover: none)").matches; }catch(e
 function setStep(s){
   lines.forEach(function(el,k){ el.classList.toggle("on",k===s); });
   fbtns.forEach(function(b,k){ b.classList.toggle("on",k===s); b.classList.toggle("done",k<s); });
-  hint.textContent=s===0?"Scroll":(touch?"Tap a dot":"Hover a dot, click to open");
+  hint.textContent=s===0?"Scroll":(touch?"Tap a dot":window.innerWidth<720?"Click a dot":"Hover a dot, click to open");
 }
 function tick(now){
   var dt=Math.max(0,Math.min(64,now-lastT)); lastT=now;

@@ -11,7 +11,7 @@
   /* Layout idea: one pinned picture of 9,045 dots carries the argument. Everything after it is thin rules, serif sentences and space. */
   --paper:#F7F4EE; --ink:#111111; --muted:#6A655C; --rule:#DCD6CB;
   --faint:#D9D4CA; --absorbed:#A9A193;
-  --field:#2D5BFF; --check:#7B3FF2; --core:#00A870; --core-text:#007A52; --glow:#FF4A1C;
+  --field:#2D5BFF; --check:#7B3FF2; --core:#00A870; --core-text:#007A52; --glow:#FF4A1C; --mark:#FFE45E;
   --serif:ui-serif,"New York","Iowan Old Style",Charter,"Sitka Text",Cambria,Georgia,serif;
   --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --sh:min(100vh,1100px);
@@ -21,12 +21,12 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --paper:#121211; --ink:#ECE8DF; --muted:#9C968B; --rule:#2F2D29;
   --faint:#363430; --absorbed:#6F6A61;
-  --field:#7391FF; --check:#A884FF; --core:#27C28B; --core-text:#3ED6A0; --glow:#FF5B2E;
+  --field:#7391FF; --check:#A884FF; --core:#27C28B; --core-text:#3ED6A0; --glow:#FF5B2E; --mark:#6A5A0E;
   color-scheme:dark}}
 :root[data-theme="dark"]{
   --paper:#121211; --ink:#ECE8DF; --muted:#9C968B; --rule:#2F2D29;
   --faint:#363430; --absorbed:#6F6A61;
-  --field:#7391FF; --check:#A884FF; --core:#27C28B; --core-text:#3ED6A0; --glow:#FF5B2E;
+  --field:#7391FF; --check:#A884FF; --core:#27C28B; --core-text:#3ED6A0; --glow:#FF5B2E; --mark:#6A5A0E;
   color-scheme:dark}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -70,6 +70,8 @@ button,input,select{font:inherit;color:inherit}
 .line{position:absolute;left:0;right:0;top:0;margin:0;font:inherit;font-weight:400;text-wrap:balance;
   opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease}
 .line.on{opacity:1;transform:none}
+.hl{color:inherit;background:linear-gradient(transparent 14%,var(--mark) 14%,var(--mark) 90%,transparent 90%);
+  padding:0 .14em;margin:0 -.14em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .field{grid-area:field;position:relative;min-height:0}
 .field canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
 .lab{position:absolute;transform:translateX(-50%);width:max-content;max-width:136px;text-align:center;
@@ -106,7 +108,7 @@ button,input,select{font:inherit;color:inherit}
   <div class="stage" id="stage">
     <div class="bar top"><span id="where">NeurIPS 2026, Sydney · @xpmanoj</span><span class="tr"><a href="#plan" id="planLink" hidden>My plan (0)</a><a href="#find">Find your paper</a></span></div>
     <div class="lines" id="lines">
-      <h1 class="line on">9,045 NeurIPS papers. One question: if this works, who keeps the value?</h1>
+      <h1 class="line on">9,045 NeurIPS papers. One question: <mark class="hl">if this works, who keeps the value?</mark></h1>
       <p class="line">674 break a real technical wall. The other 8,371 are incremental.</p>
       <p class="line">318 are free R&amp;D for Big Tech—folded into a frontier stack within a year.</p>
       <p class="line">356 sit where incumbents won’t go—conflict of interest, niche data, or new standards.</p>
@@ -245,9 +247,9 @@ button,input,select{font:inherit;color:inherit}
     <ul>
       <li>Every judgement here comes from a title and an abstract, not the full paper.</li>
       <li>Two-stage screen: a blind first pass (authors and labs stripped) to find technical unlocks, followed by an unblinded judge pass to separate what incumbents will absorb from what can stand alone.</li>
-      <li>The one-line descriptions and plain summaries were also written by a language model. They can be wrong. The paper itself is the authority.</li>
+      <li>The one-line descriptions and plain summaries were written by a language model. They can be wrong. The paper itself is the authority.</li>
       <li>Days and times follow the NeurIPS schedule as of 7 December. Check the board number on the day.</li>
-      <li>Posters shown only in Atlanta or Paris are missing. So are 19 workshops that had not published their papers by 2 December.</li>
+      <li>“The conference” here means NeurIPS 2026 in Sydney only, posters and workshops. Posters shown only in Atlanta or Paris are not included, and neither are 19 workshops that had not published their papers by 2 December.</li>
       <li>The screen favours plainly written abstracts. It can under-rate unfamiliar ideas, and a known company name can lift a paper.</li>
     </ul>
     <p class="fine">Questions or feedback? <a id="contact" href="https://x.com/xpmanoj" target="_blank" rel="noopener">@xpmanoj on X</a></p>

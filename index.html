@@ -216,6 +216,7 @@ button,input,select{font:inherit;color:inherit}
   <section class="sec" id="plan" hidden>
     <h2>My plan</h2>
     <ul class="rows dir plan" id="planList"></ul>
+    <button class="more" id="clearPlan" type="button">Clear my plan</button>
   </section>
 
   <section class="sec" id="find">
@@ -388,6 +389,10 @@ function togglePlan(id){
   try{ localStorage.setItem(PLANKEY,JSON.stringify(plan)); }catch(e){}
   syncPlan();
 }
+$("#clearPlan").addEventListener("click",function(){
+  plan=[]; try{ localStorage.setItem(PLANKEY,"[]"); }catch(e){}
+  syncPlan();
+});
 function syncPlan(){
   [].forEach.call(document.querySelectorAll(".planb"),function(b){
     var on=inPlan(b.getAttribute("data-plan"));
@@ -901,44 +906,6 @@ try{
 }catch(e){}
 
 syncPlan();
-/* ---------- what is on in Sydney right now ---------- */
-function sydneyNow(){
-  try{
-    var o={}, parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Australia/Sydney",year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric",hour12:false}).formatToParts(new Date());
-    parts.forEach(function(x){ o[x.type]=+x.value; });
-    return o;
-  }catch(e){ return null; }
-}
-function countIn(key,day){ return P.filter(function(p){ return p.sessionKey===key&&(!day||wday(p)===day); }).length; }
-function floorNow(now){
-  if(!now||now.year!==2026||now.month!==12||now.day<6||now.day>12) return null;
-  var t=now.day*24+now.hour+now.minute/60, k, sl, next=null;
-  for(k=1;k<=6;k++){
-    sl=WHEN[k];
-    if(t>=sl[0]*24+sl[2]&&t<sl[0]*24+sl[3]) return {text:"On now: poster session "+k+" · "+countIn(""+k)+" papers from this list",session:""+k};
-    if(!next&&t<sl[0]*24+sl[2]) next=k;
-  }
-  if(next){ sl=WHEN[next]; return {text:"Next: poster session "+next+", "+sl[1].slice(0,3)+" "+(sl[2]===10?"10am":"5pm")+" · "+countIn(""+next)+" papers",session:""+next}; }
-  if(now.day===11||now.day===12){
-    if(now.day===11&&now.hour>=17) return {text:"Tomorrow: workshops · "+countIn("workshops",12)+" papers",session:"workshops"};
-    if(now.day===12&&now.hour>=17) return null;
-    return {text:"Today: workshops · "+countIn("workshops",now.day)+" papers from this list",session:"workshops"};
-  }
-  if(now.day===10) return {text:"Fri and Sat: workshops · "+countIn("workshops")+" papers",session:"workshops"};
-  return null;
-}
-var whereEl=$("#where"), whereBase=whereEl.textContent, nowSession="";
-function showNow(){
-  var f=floorNow(sydneyNow());
-  if(!f){ whereEl.textContent=whereBase; nowSession=""; return; }
-  nowSession=f.session;
-  whereEl.innerHTML='<a href="#find" id="nowLink">'+esc(f.text)+'</a>';
-}
-whereEl.addEventListener("click",function(e){
-  if(!e.target.closest("#nowLink")) return;
-  e.preventDefault(); showDirectory("",nowSession);
-});
-showNow(); setInterval(showNow,300000);
 /* ---------- open a linked paper ---------- */
 var first=linkedId(); if(first) openSheet(first);
 })();

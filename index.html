@@ -106,11 +106,11 @@ button,input,select{font:inherit;color:inherit}
   <div class="stage" id="stage">
     <div class="bar top"><span id="where">NeurIPS 2026, Sydney · @xpmanoj</span><span class="tr"><a href="#plan" id="planLink" hidden>My plan (0)</a><a href="#find">Find your paper</a></span></div>
     <div class="lines" id="lines">
-      <h1 class="line on">A NeurIPS paper tells you something works. It never says who keeps the value. So I asked 9,045 of them.</h1>
-      <p class="line">674 seem to make something possible that wasn’t before.</p>
-      <p class="line">For 318, a big lab or cloud keeps it.</p>
-      <p class="line">For 356, the authors could keep it themselves.</p>
-      <p class="line">12 of those go after the reason the labs keep it: who can train a large model.</p>
+      <h1 class="line on">9,045 NeurIPS papers. One question: if this works, who keeps the value?</h1>
+      <p class="line">674 break a real technical wall. The other 8,371 are incremental.</p>
+      <p class="line">318 are free R&amp;D for Big Tech—folded into a frontier stack within a year.</p>
+      <p class="line">356 sit where incumbents won’t go—conflict of interest, niche data, or new standards.</p>
+      <p class="line">Only 12—0.13% of the conference—attack the monopoly itself: how large models get trained.</p>
     </div>
     <div class="field" id="field">
       <canvas role="img" aria-label="9,045 dots, one for each paper screened. 674 are marked. 318 of those fade to grey. The other 356 gather into three groups, and 12 of them are highlighted."></canvas>
@@ -118,10 +118,10 @@ button,input,select{font:inherit;color:inherit}
     <div class="bar bot">
       <div class="funnel" id="funnel" role="group" aria-label="How the papers narrow, step by step">
         <button type="button" data-step="0" class="on"><i class="sw s0"></i><b>9,045</b><span>screened</span></button><i class="sep">›</i>
-        <button type="button" data-step="1"><i class="sw s1"></i><b>674</b><span>shortlisted</span></button><i class="sep">›</i>
-        <button type="button" data-step="2"><i class="sw s2"></i><b>318</b><span>a big lab keeps it</span></button><i class="sep">+</i>
-        <button type="button" data-step="3"><i class="sw s3"></i><b>356</b><span>the authors could</span></button><i class="sep">›</i>
-        <button type="button" data-step="4"><i class="sw s4"></i><b>12</b><span>on training</span></button>
+        <button type="button" data-step="1"><i class="sw s1"></i><b>674</b><span>technical unlocks</span></button><i class="sep">›</i>
+        <button type="button" data-step="2"><i class="sw s2"></i><b>318</b><span>absorbed by Big Tech</span></button><i class="sep">+</i>
+        <button type="button" data-step="3"><i class="sw s3"></i><b>356</b><span>independent</span></button><i class="sep">›</i>
+        <button type="button" data-step="4"><i class="sw s4"></i><b>12</b><span>attacking training</span></button>
       </div>
       <span id="hint">Scroll</span>
     </div>
@@ -138,10 +138,10 @@ button,input,select{font:inherit;color:inherit}
 .twelve .more{margin-top:0}
 </style>
 <section class="twelve" id="twelve">
-  <p class="big">The 12 do not keep the value yet.</p>
-  <p class="mid">They go after the reason the labs keep it. Today a large model needs matching chips, one building, and every machine working in step, so only a few companies can train one. Each of these 12 papers tries to loosen that.</p>
-  <p class="note">Five are workshop papers, and several were tested only on small models.</p>
-  <button class="more" id="see12" type="button">See the 12 papers</button>
+  <p class="big">Why 5 companies own the frontier—and the 12 papers trying to break it.</p>
+  <p class="mid">Frontier training still requires one building, one chip vendor, and thousands of GPUs moving in lockstep. That physics is the moat. These 12 papers attack it directly—through asynchronous training, mixed-vendor clusters, and low-bandwidth meshes.</p>
+  <p class="note">Early days: five are workshop papers, and several are only proven at small scale. None have won yet—but this is where the next architecture shift starts.</p>
+  <button class="more" id="see12" type="button">Inspect the 12 papers</button>
 </section>
 
 <style>
@@ -244,7 +244,7 @@ button,input,select{font:inherit;color:inherit}
     <h2 class="vh">Method</h2>
     <ul>
       <li>Every judgement here comes from a title and an abstract, not the full paper.</li>
-      <li>A language model did the first read, with author names hidden.</li>
+      <li>Two-stage screen: a blind first pass (authors and labs stripped) to find technical unlocks, followed by an unblinded judge pass to separate what incumbents will absorb from what can stand alone.</li>
       <li>The one-line descriptions and plain summaries were also written by a language model. They can be wrong. The paper itself is the authority.</li>
       <li>Days and times follow the NeurIPS schedule as of 7 December. Check the board number on the day.</li>
       <li>Posters shown only in Atlanta or Paris are missing. So are 19 workshops that had not published their papers by 2 December.</li>

@@ -66,7 +66,7 @@ button,input,select{font:inherit;color:inherit}
 .s3{background:conic-gradient(var(--field) 0 33.3%,var(--check) 0 66.6%,var(--core) 0)}
 .s4{background:var(--glow)}
 @media (min-width:1000px){.funnel{gap:10px}.funnel button span{display:inline}}
-@media (max-width:379px){.funnel{gap:4px}.funnel .sw{display:none}}
+@media (max-width:429px){.funnel{gap:5px}.funnel .sw{display:none}}
 .lines{grid-area:lines;position:relative;font-size:clamp(25px,6.7vw,31px);line-height:1.2;height:4.9em;letter-spacing:-.01em}
 .line{position:absolute;left:0;right:0;top:0;margin:0;font:inherit;font-weight:400;text-wrap:balance;
   opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease}
@@ -76,9 +76,9 @@ button,input,select{font:inherit;color:inherit}
   padding:0 .14em;margin:0 -.14em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .field{grid-area:field;position:relative;min-height:0}
 .field canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
-.lab{position:absolute;transform:translateX(-50%);width:max-content;max-width:136px;text-align:center;
-  font:12px/1.25 var(--sans);color:var(--muted);opacity:0;transition:opacity .5s ease;pointer-events:none}
-.lab b{display:block;font-size:17px;line-height:1.2;font-weight:600;font-variant-numeric:tabular-nums}
+.lab{position:absolute;transform:translateX(-50%);width:max-content;max-width:152px;text-align:center;
+  font:600 13.5px/1.25 var(--sans);color:var(--ink);opacity:0;transition:opacity .5s ease;pointer-events:none}
+.lab b{display:block;font-size:20px;line-height:1.2;font-weight:700;font-variant-numeric:tabular-nums}
 .lab-on .lab{opacity:1}
 .figs{display:none}
 .static .story{height:auto}
@@ -101,7 +101,7 @@ button,input,select{font:inherit;color:inherit}
 @media (min-width:900px){
   .stage{max-width:1600px;padding:22px 36px 18px;gap:16px}
   .lines{font-size:clamp(32px,3.2vw,50px)}
-  .lab{font-size:14px;max-width:220px}.lab b{font-size:24px}
+  .lab{font-size:15.5px;max-width:250px}.lab b{font-size:27px}
   .static .figs{max-width:1100px}
   .fig .field{aspect-ratio:16/9}
 }
@@ -642,11 +642,23 @@ function Field(wrap,fixed){
   this.hover=-1; this.pin=-1; this.sel=-1; this.ping=null; this.pc=new Array(n);
   var self=this;
   this.cv.addEventListener("click",function(e){
+    if(Date.now()-self.scrubbed<400) return;
     var i=self.hit(e,14);
     if(i<0){ self.setPin(-1); self.setSel(-1); return; }
     if(!touch){ self.setPin(i); return; }
     if(self.sel===i){ self.setSel(-1); openSheet(P[i].id); } else self.setSel(i);
   });
+  this.cv.style.touchAction="pan-y";
+  this.scrub=null; this.scrubbed=0;
+  this.cv.addEventListener("pointerdown",function(e){ if(e.pointerType==="touch") self.scrub={x:e.clientX,on:false}; });
+  this.cv.addEventListener("pointermove",function(e){
+    if(e.pointerType!=="touch"||!self.scrub) return;
+    if(!self.scrub.on&&Math.abs(e.clientX-self.scrub.x)<8) return;
+    self.scrub.on=true;
+    var i=self.hit(e,28); if(i>=0&&i!==self.sel) self.setSel(i);
+  });
+  var endScrub=function(){ if(self.scrub&&self.scrub.on) self.scrubbed=Date.now(); self.scrub=null; };
+  this.cv.addEventListener("pointerup",endScrub); this.cv.addEventListener("pointercancel",endScrub);
   this.cv.addEventListener("mousemove",function(e){ self.setHover(self.hit(e,8)); });
   this.cv.addEventListener("mouseleave",function(){ self.setHover(-1); });
   this.pop.addEventListener("click",function(e){
@@ -658,8 +670,13 @@ function Field(wrap,fixed){
 Field.prototype.label=function(i,tap){
   var pop=this.pop, p=P[i];
   pop.className="pop mini"+(tap?" tap":"");
-  pop.innerHTML='<p class="do">'+esc(oneOf(p))+'</p><p class="dh">'+esc(shortWhen(p))+" · "+(tap?"tap again for the paper":"click for the paper")+'</p>';
+  pop.innerHTML='<p class="do">'+esc(oneOf(p))+'</p><p class="dh">'+esc(shortWhen(p))+" · "+(tap?"tap here for the paper":"click for the paper")+'</p>';
   pop.hidden=false; pop.scrollTop=0; this.place(i);
+  if(tap){ /* keep the label clear of the finger */
+    var W=pop.offsetWidth, H=pop.offsetHeight, x=this.px[i], y=this.py[i], r=this.pr[i];
+    var top=y-r-40-H; if(top<0) top=Math.min(this.h-H,y+r+44);
+    pop.style.left=Math.max(0,Math.min(this.w-W,x-W/2))+"px"; pop.style.top=Math.max(0,top)+"px";
+  }
 };
 Field.prototype.setSel=function(i){
   if(i===this.sel) return;
@@ -718,7 +735,7 @@ Field.prototype.layout=function(){
   o.fill();
   /* the three groups */
   var n2=Math.sqrt(members[2].length), n3=Math.sqrt(members[3].length), big=Math.max(n2,n3), sm=Math.sqrt(members[4].length), GROW=1.22;
-  var labH=w<420?56:w<900?64:78, gap=14, gx2=w<900?18:36;
+  var labH=w<300?80:w<420?66:w<900?70:86, gap=14, gx2=w<900?18:36;
   var cT=Math.min((w-3*gap)/(4*big+2.4), (h-2*labH-2*gap)/(2*big+2*GROW*sm+3.2));
   var cR=Math.min((w-2*gx2-8)/(2*(n2+n3+GROW*sm)+4.4), (h-labH-8)/(2*big+1.2));
   var rowMode=cR>cT, cu=Math.max(2,Math.min(rowMode?cR:cT,15));
@@ -732,6 +749,9 @@ Field.prototype.layout=function(){
     ctr={2:[w/2-gap/2-Rb,top+Rb],3:[w/2+gap/2+Rb,top+Rb],4:[w/2,top+2*Rb+labH+gap+R4]};
   }
   var rc=cu*.58;
+  var lw=[R2,R3,R4].map(function(R){ return Math.max(92,Math.round(2*R-4))+"px"; });
+  if(w<420){ this.labs[0].style.maxWidth=lw[0]; this.labs[1].style.maxWidth=lw[1]; this.labs[2].style.maxWidth=Math.max(152,parseInt(lw[2],10))+"px"; }
+  else this.labs.forEach(function(l){ l.style.maxWidth=""; });
   this.labs[0].style.left=ctr[2][0]+"px"; this.labs[0].style.top=(ctr[2][1]+R2+6)+"px";
   this.labs[1].style.left=ctr[3][0]+"px"; this.labs[1].style.top=(ctr[3][1]+R3+6)+"px";
   this.labs[2].style.left=ctr[4][0]+"px"; this.labs[2].style.top=(ctr[4][1]+R4+6)+"px";
@@ -816,7 +836,7 @@ var touch=false; try{ touch=window.matchMedia("(hover: none)").matches; }catch(e
 function setStep(s){
   lines.forEach(function(el,k){ el.classList.toggle("on",k===s); });
   fbtns.forEach(function(b,k){ b.classList.toggle("on",k===s); b.classList.toggle("done",k<s); });
-  hint.textContent=s===0?"Scroll":(touch?"Tap a dot":window.innerWidth<720?"Click a dot":"Hover a dot, click to open");
+  hint.textContent=s===0?"Scroll":(touch?(window.innerWidth<360?"Tap a dot":"Slide or tap a dot"):window.innerWidth<720?"Click a dot":"Hover a dot, click to open");
 }
 function tick(now){
   var dt=Math.max(0,Math.min(64,now-lastT)); lastT=now;

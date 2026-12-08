@@ -90,8 +90,8 @@ button,input,select{font:inherit;color:inherit}
 .pop{position:absolute;z-index:3;width:min(440px,94%);max-height:100%;overflow:auto;overscroll-behavior:contain;
   background:var(--paper);border:1px solid var(--ink);padding:14px 18px 16px;pointer-events:none}
 .pop.pin{pointer-events:auto}
-.pop .x{position:absolute;right:12px;top:10px;background:none;border:0;padding:2px 0;cursor:pointer;font:13px/1.4 var(--sans);
-  text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+.pop .x{position:absolute;right:6px;top:4px;width:34px;height:34px;background:none;border:0;padding:0;cursor:pointer;
+  font:26px/1 var(--sans);color:var(--ink)}
 .pop.mini{width:max-content;max-width:min(330px,90%);padding:10px 13px 10px}
 .pop.mini.tap{pointer-events:auto;cursor:pointer}
 .pop.mini p{margin:0}
@@ -264,20 +264,19 @@ button,input,select{font:inherit;color:inherit}
 @supports (height:100svh){.sheet{max-height:84svh}}
 .sheetbar{position:sticky;top:0;background:var(--paper);display:flex;justify-content:space-between;align-items:center;
   padding:14px 0 12px;font:13px/1.4 var(--sans);color:var(--muted)}
-.sheetbar button{background:none;border:0;padding:4px 0;cursor:pointer;color:var(--ink);text-decoration:underline;
-  text-decoration-thickness:1px;text-underline-offset:.2em}
+.sheetbar button{background:none;border:0;padding:0;margin-right:-8px;width:36px;height:36px;cursor:pointer;color:var(--ink);font:28px/1 var(--sans)}
 .sheet .d{padding-bottom:0}
 .sheet .d .dt,.pop .d .dt{font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.2;letter-spacing:-.01em;margin:4px 0 0;text-wrap:balance}
 .pop .d{padding:0}
 .pop .d .dt{font-size:21px}
-.pop.pin .d .dk{padding-right:56px}
+.pop.pin .d .dk{padding-right:34px}
 .pop .d .df,.pop .d .dq{font-size:16px;line-height:1.45}
 .pop .d:not(:has(.da)) .df{margin-top:10px}
 @media (min-width:900px){.sheet{left:auto;top:0;width:500px;max-height:none;border-top:0;border-left:1px solid var(--ink);padding:0 34px 40px}}
 </style>
 <div class="scrim" id="scrim" hidden></div>
 <aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Paper" hidden>
-  <div class="sheetbar"><span id="sheetK">Paper</span><button id="close" type="button">Close</button></div>
+  <div class="sheetbar"><span id="sheetK">Paper</span><button id="close" type="button" aria-label="Close">×</button></div>
   <div id="sheetBody"></div>
 </aside>
 
@@ -694,7 +693,7 @@ Field.prototype.setPin=function(i){
   this.pin=i;
   if(i<0){ pop.hidden=true; pop.className="pop"; if(was>=0) clearHash(); this.draw(this.t); return; }
   pop.className="pop pin";
-  pop.innerHTML='<button class="x" type="button">Close</button>'+detailHTML(P[i],true,false);
+  pop.innerHTML='<button class="x" type="button" aria-label="Close">×</button>'+detailHTML(P[i],true,false);
   pop.hidden=false; pop.scrollTop=0;
   this.place(i); setHash(P[i].id); this.draw(this.t);
 };

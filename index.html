@@ -107,7 +107,7 @@ button,input,select{font:inherit;color:inherit}
 </style>
 <section class="story" id="story" aria-label="The screen in five steps">
   <div class="stage" id="stage">
-    <div class="bar top"><span id="where">NeurIPS 2026, Sydney · @xpmanoj</span><span class="tr"><a href="#plan" id="planLink" hidden>My plan (0)</a><a href="#find">Find your paper</a></span></div>
+    <div class="bar top"><span id="where">NeurIPS 2026, Sydney · @xpmanoj</span><span class="tr"><a href="#plan" id="planLink">My plan (0)</a><a href="#find">Find your paper</a></span></div>
     <div class="lines" id="lines">
       <h1 class="line on">9,045 NeurIPS Sydney papers &amp; workshops. <span class="own">One question: <mark class="hl">if this works, who keeps the value?</mark></span></h1>
       <p class="line">674 break a real technical wall. The rest sit outside this lens.</p>
@@ -216,7 +216,7 @@ button,input,select{font:inherit;color:inherit}
 }
 </style>
 <main class="wrap">
-  <section class="sec" id="plan" hidden>
+  <section class="sec" id="plan">
     <h2>My plan</h2>
     <ul class="rows dir plan" id="planList"></ul>
     <button class="more" id="clearPlan" type="button">Clear my plan</button>
@@ -402,9 +402,9 @@ function syncPlan(){
     b.classList.toggle("inplan",on); b.textContent=on?"✓ In my plan":"+ Add to my plan"; b.setAttribute("aria-pressed",on?"true":"false");
   });
   var ps=plan.map(function(id){return BY[id]}).filter(Boolean).sort(bySessBoard);
-  $("#plan").hidden=!ps.length;
-  var link=$("#planLink"); link.hidden=!ps.length; link.textContent="My plan ("+ps.length+")";
-  $("#planList").innerHTML=ps.map(function(p){
+  $("#planLink").textContent="My plan ("+ps.length+")";
+  $("#clearPlan").hidden=!ps.length;
+  $("#planList").innerHTML=!ps.length?'<li class="none">Nothing saved yet. Open any paper and press “Add to my plan”.</li>':ps.map(function(p){
     return '<li class="row" data-id="'+esc(p.id)+'"><button class="rb" type="button" aria-expanded="false">'+
       '<i class="gd g-'+p._g+'" aria-hidden="true"></i><span class="rt">'+esc(p.title)+'</span>'+
       '<span class="ra">'+esc(p.affiliations[0]||"")+'</span><span class="rs">'+esc(shortWhen(p))+'</span>'+

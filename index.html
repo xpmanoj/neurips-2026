@@ -70,6 +70,7 @@ button,input,select{font:inherit;color:inherit}
 .line{position:absolute;left:0;right:0;top:0;margin:0;font:inherit;font-weight:400;text-wrap:balance;
   opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease}
 .line.on{opacity:1;transform:none}
+.own{display:block}
 .hl{color:inherit;background:linear-gradient(transparent 14%,var(--mark) 14%,var(--mark) 90%,transparent 90%);
   padding:0 .14em;margin:0 -.14em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .field{grid-area:field;position:relative;min-height:0}
@@ -108,7 +109,7 @@ button,input,select{font:inherit;color:inherit}
   <div class="stage" id="stage">
     <div class="bar top"><span id="where">NeurIPS 2026, Sydney · @xpmanoj</span><span class="tr"><a href="#plan" id="planLink" hidden>My plan (0)</a><a href="#find">Find your paper</a></span></div>
     <div class="lines" id="lines">
-      <h1 class="line on">9,045 NeurIPS Sydney papers &amp; workshops. One question: <mark class="hl">if this works, who keeps the value?</mark></h1>
+      <h1 class="line on">9,045 NeurIPS Sydney papers &amp; workshops. <span class="own">One question: <mark class="hl">if this works, who keeps the value?</mark></span></h1>
       <p class="line">674 break a real technical wall. The rest sit outside this lens.</p>
       <p class="line">For 318, the upside naturally flows into frontier labs and big tech.</p>
       <p class="line">356 sit where incumbents won't go — incentive conflicts, niche data, or new standards.</p>
